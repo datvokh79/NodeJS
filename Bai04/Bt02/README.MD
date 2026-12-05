@@ -191,10 +191,25 @@ npm start
 
 ### 3.4. Thông tin website sau khi triển khai
 
-- **Nền tảng Free Host:** https://dashboard.render.com/
-- **Đường dẫn website:** https://nodejs-1-yhul.onrender.com/
-- **Repository GitHub:** https://github.com/datvokh79/NodeJS
+Sau khi hoàn tất quá trình triển khai, ứng dụng được đưa lên nền tảng Render – dịch vụ lưu trữ và triển khai ứng dụng web. Mã nguồn được quản lý trên GitHub và kết nối với Render để triển khai.
 
+**Thông tin triển khai:**
+
+- **Nền tảng Free Host:** [Render Dashboard](https://dashboard.render.com/)
+- **Repository GitHub:** [NodeJS – GitHub](https://github.com/datvokh79/NodeJS)
+- **Đường dẫn website:** [https://nodejs-1-yhul.onrender.com/](https://nodejs-1-yhul.onrender.com/)
+
+**Kiểm tra kết quả triển khai:**
+
+Truy cập đường dẫn website trực tuyến để kiểm tra khả năng hoạt động của ứng dụng. Sau khi website tải thành công, tiếp tục kiểm tra các chức năng tra cứu sản phẩm trên môi trường Internet.
+
+**Ảnh minh chứng triển khai:**
+
+![Trạng thái triển khai ứng dụng trên Render](screenshots/08-free-host.png)
+
+**Ảnh minh chứng website hoạt động trực tuyến:**
+
+![Website sau khi triển khai trên Render](screenshots/09-website-online.png)
 ---
 
 ## 4. KẾT LUẬN
