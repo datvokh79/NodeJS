@@ -166,6 +166,8 @@ Các hình ảnh dưới đây được sử dụng để minh chứng quá trì
 **Hình 1. Cài đặt thư viện và khởi chạy máy chủ**
 
 ![Hình 1 - Terminal](screenshots/01-terminal.png)
+                    (screenshots/01-khoi-tao-server.png)
+                    (screenshots/01.png)
 
 **Hình 2. Giao diện trang tổng quan PULSE**
 
@@ -176,6 +178,8 @@ Các hình ảnh dưới đây được sử dụng để minh chứng quá trì
 ![Hình 3 - Trang tin tức](screenshots/03-news.png)
 
 **Hình 4. Giao diện đăng nhập quản trị**
+
+![Hình 4 - Đăng nhập:PULSE2026](screenshots/04-PULSE2026.png)
 
 ![Hình 4 - Đăng nhập quản trị](screenshots/04-admin.png)
 
@@ -190,6 +194,7 @@ Các hình ảnh dưới đây được sử dụng để minh chứng quá trì
 **Hình 7. Trang thống kê và biểu đồ hoạt động**
 
 ![Hình 7 - Thống kê](screenshots/07-stats.png)
+![Hình 7 - Thống kê](screenshots/07-stats-1.png)
 
 **Hình 8. Nhật ký truy cập trên Terminal**
 
