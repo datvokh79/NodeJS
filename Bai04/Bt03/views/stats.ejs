@@ -1,0 +1,372 @@
+
+<%- include("partials/header") %>
+
+<section class="stats-page">
+
+    <!-- TIÊU ĐỀ -->
+    <div class="panel">
+        <div class="panel-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+                <div>
+                    <div style="color:#e0a23b;font-size:12px;letter-spacing:2px;font-weight:700;">
+                        SYSTEM ANALYTICS
+                    </div>
+                    <h2 style="margin:8px 0;">Phân tích hệ thống</h2>
+                    <p style="color:#9ca3af;margin:0;">
+                        Theo dõi lưu lượng truy cập và trạng thái phản hồi máy chủ.
+                    </p>
+                </div>
+
+                <a href="/stats" class="btn-primary">↻ Làm mới dữ liệu</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- THẺ TỔNG QUAN -->
+    <div class="stats-overview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0;">
+
+        <div class="panel">
+            <div class="panel-body">
+                <p style="color:#9ca3af;margin:0;">Tổng lượt truy cập</p>
+                <h2 style="font-size:30px;color:#e0a23b;margin:10px 0;">
+                    <%= totalRequests %>
+                </h2>
+                <small style="color:#9ca3af;">Từ khi máy chủ khởi động</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <p style="color:#9ca3af;margin:0;">HTTP 200</p>
+                <h2 style="font-size:30px;color:#36c98f;margin:10px 0;">
+                    <%= statusStats["200"] %>
+                </h2>
+                <small style="color:#9ca3af;">Yêu cầu thành công</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <p style="color:#9ca3af;margin:0;">HTTP 403</p>
+                <h2 style="font-size:30px;color:#e0a23b;margin:10px 0;">
+                    <%= statusStats["403"] %>
+                </h2>
+                <small style="color:#9ca3af;">Từ chối truy cập</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-body">
+                <p style="color:#9ca3af;margin:0;">HTTP 404</p>
+                <h2 style="font-size:30px;color:#ef6464;margin:10px 0;">
+                    <%= statusStats["404"] %>
+                </h2>
+                <small style="color:#9ca3af;">Không tìm thấy trang</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BIỂU ĐỒ -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+
+        <!-- BIỂU ĐỒ TRÒN -->
+        <div class="panel">
+            <div class="panel-body">
+                <h3 style="margin-top:0;">Phân bố trạng thái HTTP</h3>
+                <p style="color:#9ca3af;font-size:13px;">
+                    Tỷ lệ phản hồi của máy chủ
+                </p>
+                <div style="height:260px;position:relative;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIỂU ĐỒ CỘT -->
+        <div class="panel">
+            <div class="panel-body">
+                <h3 style="margin-top:0;">Phương thức truy cập</h3>
+                <p style="color:#9ca3af;font-size:13px;">
+                    Thống kê GET, POST và phương thức khác
+                </p>
+                <div style="height:260px;position:relative;">
+                    <canvas id="methodChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BIỂU ĐỒ ĐƯỜNG -->
+    <div class="panel" style="margin-top:18px;">
+        <div class="panel-body">
+            <h3 style="margin-top:0;">Lưu lượng truy cập</h3>
+            <p style="color:#9ca3af;font-size:13px;">
+                Số lượng yêu cầu được ghi nhận theo thời điểm
+            </p>
+            <div style="height:300px;position:relative;">
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- BẢNG NHẬT KÝ -->
+    <div class="panel" style="margin-top:18px;">
+        <div class="panel-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <h3 style="margin:0;">Nhật ký truy cập</h3>
+                    <p style="color:#9ca3af;font-size:13px;margin:7px 0 0;">
+                        Danh sách tối đa 100 yêu cầu gần nhất
+                    </p>
+                </div>
+                <span style="color:#e0a23b;font-size:12px;">LIVE ACCESS LOG</span>
+            </div>
+
+            <div style="overflow-x:auto;margin-top:20px;">
+                <table style="width:100%;border-collapse:collapse;min-width:650px;">
+                    <thead>
+                        <tr style="text-align:left;color:#e0a23b;border-bottom:1px solid #343b46;">
+                            <th style="padding:13px;">ID</th>
+                            <th style="padding:13px;">Thời gian</th>
+                            <th style="padding:13px;">Phương thức</th>
+                            <th style="padding:13px;">Đường dẫn</th>
+                            <th style="padding:13px;">Trạng thái</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (logs.length === 0) { %>
+                            <tr>
+                                <td colspan="5" style="padding:25px;text-align:center;color:#9ca3af;">
+                                    Chưa có dữ liệu truy cập.
+                                </td>
+                            </tr>
+                        <% } %>
+
+                        <% logs.forEach(log => { %>
+                            <tr style="border-bottom:1px solid #343b46;">
+                                <td style="padding:13px;"><%= log.id %></td>
+                                <td style="padding:13px;"><%= log.time %></td>
+                                <td style="padding:13px;">
+                                    <span style="color:#e0a23b;font-weight:700;">
+                                        <%= log.method %>
+                                    </span>
+                                </td>
+                                <td style="padding:13px;word-break:break-all;">
+                                    <%= log.path %>
+                                </td>
+                                <td style="padding:13px;">
+                                    <% if (String(log.status) === "200") { %>
+                                        <span style="color:#36c98f;font-weight:700;">200 OK</span>
+                                    <% } else if (String(log.status) === "403") { %>
+                                        <span style="color:#e0a23b;font-weight:700;">403 DENIED</span>
+                                    <% } else if (String(log.status) === "404") { %>
+                                        <span style="color:#ef6464;font-weight:700;">404 NOT FOUND</span>
+                                    <% } else if (String(log.status) === "Đang xử lý") { %>
+                                        <span style="color:#9ca3af;">Đang xử lý</span>
+                                    <% } else { %>
+                                        <span style="color:#9ca3af;"><%= log.status %></span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- THƯ VIỆN CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- DỮ LIỆU TỪ SERVER -->
+<script id="pulse-chart-data" type="application/json">
+<%- JSON.stringify({
+    statusStats,
+    methodStats,
+    chartLabels,
+    chartValues
+}).replace(/</g, "\\u003c") %>
+</script>
+
+<!-- KHỞI TẠO BIỂU ĐỒ -->
+<script>
+    const chartData = JSON.parse(
+        document.getElementById("pulse-chart-data").textContent
+    );
+
+    const statusData = chartData.statusStats;
+    const methodData = chartData.methodStats;
+    const trafficLabels = chartData.chartLabels;
+    const trafficValues = chartData.chartValues;
+
+    Chart.defaults.color = "#aab3c0";
+    Chart.defaults.font.family = "Arial";
+
+    // 1. BIỂU ĐỒ TRÒN - TRẠNG THÁI HTTP
+    new Chart(document.getElementById("statusChart"), {
+        type: "doughnut",
+
+        data: {
+            labels: ["200 OK", "403 Denied", "404 Not Found", "500 Error", "Khác"],
+
+            datasets: [{
+                data: [
+                    statusData["200"] || 0,
+                    statusData["403"] || 0,
+                    statusData["404"] || 0,
+                    statusData["500"] || 0,
+                    statusData.OTHER || 0
+                ],
+
+                backgroundColor: [
+                    "#36c98f",
+                    "#e0a23b",
+                    "#ef6464",
+                    "#a855f7",
+                    "#64748b"
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        padding: 18,
+                        usePointStyle: true
+                    }
+                }
+            },
+
+            cutout: "65%"
+        }
+    });
+
+
+    // 2. BIỂU ĐỒ CỘT - PHƯƠNG THỨC TRUY CẬP
+    new Chart(document.getElementById("methodChart"), {
+        type: "bar",
+
+        data: {
+            labels: ["GET", "POST", "OTHER"],
+
+            datasets: [{
+                label: "Số lượt yêu cầu",
+
+                data: [
+                    methodData.GET || 0,
+                    methodData.POST || 0,
+                    methodData.OTHER || 0
+                ],
+
+                backgroundColor: [
+                    "#e0a23b",
+                    "#36c98f",
+                    "#64748b"
+                ],
+
+                borderRadius: 7,
+                maxBarThickness: 65
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    },
+                    grid: {
+                        color: "rgba(255,255,255,0.07)"
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+
+    // 3. BIỂU ĐỒ ĐƯỜNG - LƯU LƯỢNG TRUY CẬP
+    new Chart(document.getElementById("trafficChart"), {
+        type: "line",
+
+        data: {
+            labels: trafficLabels,
+
+            datasets: [{
+                label: "Số yêu cầu",
+
+                data: trafficValues,
+
+                borderColor: "#e0a23b",
+                backgroundColor: "rgba(224,162,59,0.12)",
+
+                borderWidth: 2,
+                fill: true,
+                tension: 0.35,
+
+                pointRadius: 4,
+                pointHoverRadius: 7,
+                pointBackgroundColor: "#e0a23b"
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    },
+                    grid: {
+                        color: "rgba(255,255,255,0.07)"
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,36 @@
+
+<%- include("partials/header", {
+    title: "PULSE - Admin Dashboard",
+    pageHeading: "Khu vực quản trị",
+    activePage: "admin"
+}) %>
+
+<div class="panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div>
+            <span class="metric-label">AUTHENTICATION STATUS</span>
+            <h2 style="margin-top: 10px; color: var(--green);">
+                ACCESS GRANTED
+            </h2>
+        </div>
+
+        <span class="status-dot"></span>
+    </div>
+
+    <p class="muted" style="margin-top: 20px;">
+        Bạn đã xác thực thành công và được phép truy cập
+        khu vực quản trị của hệ thống PULSE.
+    </p>
+
+    <div style="margin-top: 25px;">
+        <a href="/stats" class="button">Xem nhật ký hệ thống</a>
+    </div>
+
+    <form action="/admin/logout" method="POST" style="margin-top: 15px;">
+        <button type="submit" class="button">
+            ĐĂNG XUẤT
+        </button>
+    </form>
+</div>
+
+<%- include("partials/footer") %>

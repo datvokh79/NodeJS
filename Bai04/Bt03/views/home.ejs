@@ -1,0 +1,59 @@
+
+<%- include("partials/header", {
+    title: "PULSE - Tổng quan",
+    pageHeading: "Tổng quan hệ thống",
+    activePage: "home"
+}) %>
+
+<div class="metric-grid">
+    <div class="metric-card">
+        <div class="metric-label">SYSTEM STATUS</div>
+        <div class="metric-value" style="color: var(--green)">ONLINE</div>
+        <div class="metric-note">Máy chủ đang hoạt động</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">MONITORING</div>
+        <div class="metric-value">ACTIVE</div>
+        <div class="metric-note">Hệ thống giám sát đã kích hoạt</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">ACCESS CONTROL</div>
+        <div class="metric-value">READY</div>
+        <div class="metric-note">Kiểm soát truy cập đang sẵn sàng</div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-title">GIỚI THIỆU HỆ THỐNG</div>
+
+    <p class="muted">
+        PULSE là hệ thống giám sát hoạt động truy cập máy chủ
+        được xây dựng bằng Node.js và Express.
+    </p>
+
+    <br>
+
+    <p class="muted">
+        Hệ thống ghi nhận thời gian, phương thức HTTP,
+        đường dẫn truy cập và mã trạng thái phản hồi.
+    </p>
+</div>
+
+<div style="margin-top: 20px" class="panel">
+    <div class="panel-title">QUICK ACCESS</div>
+
+    <p class="muted">
+        Chọn một khu vực trên thanh điều hướng để tiếp tục.
+    </p>
+
+    <br>
+
+    <a class="button" href="/news">Mở khu vực tin tức</a>
+    <a class="button" href="/stats" style="margin-left: 8px">
+        Xem thống kê
+    </a>
+</div>
+
+<%- include("partials/footer") %>

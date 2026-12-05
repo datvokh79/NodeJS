@@ -1,0 +1,57 @@
+
+<%- include("partials/header", {
+    title: "PULSE - News Center",
+    pageHeading: "Trung tâm tin tức",
+    activePage: "news"
+}) %>
+
+<div class="panel">
+    <div class="panel-title">NEWS / SYSTEM INFORMATION</div>
+
+    <span class="metric-label">KHU VỰC NỘI DUNG</span>
+
+    <h2 style="margin: 15px 0; font-size: 24px;">
+        Trung tâm thông tin PULSE
+    </h2>
+
+    <p class="muted">
+        Đây là khu vực nội dung thử nghiệm của hệ thống.
+        Mỗi lần truy cập trang sẽ được Middleware ghi nhận
+        vào nhật ký hoạt động máy chủ.
+    </p>
+</div>
+
+<div class="metric-grid" style="margin-top: 20px;">
+    <div class="metric-card">
+        <div class="metric-label">MODULE</div>
+        <div class="metric-value">NEWS</div>
+        <div class="metric-note">Phân hệ nội dung</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">REQUEST TYPE</div>
+        <div class="metric-value">GET</div>
+        <div class="metric-note">Phương thức truy cập</div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-label">MONITORING</div>
+        <div class="metric-value" style="color: var(--green)">ON</div>
+        <div class="metric-note">Đang được giám sát</div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-title">THÔNG TIN HỆ THỐNG</div>
+
+    <p class="muted">
+        PULSE ghi nhận thời gian truy cập, phương thức HTTP,
+        đường dẫn và mã trạng thái phản hồi của từng yêu cầu.
+    </p>
+
+    <br>
+
+    <a href="/stats" class="button">Kiểm tra nhật ký truy cập</a>
+</div>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,48 @@
+
+<%- include("partials/header", {
+    title: "PULSE - Quản trị",
+    pageHeading: "Kiểm soát truy cập",
+    activePage: "admin"
+}) %>
+
+<div class="panel form-card">
+    <div class="panel-title">ADMINISTRATOR AUTHENTICATION</div>
+
+    <div style="text-align: center; padding: 15px 0;">
+        <div class="brand-icon" style="margin: auto; width: 55px; height: 55px;">
+            P
+        </div>
+
+        <h2 style="margin-top: 18px; font-size: 20px;">
+            Xác thực quản trị viên
+        </h2>
+
+        <p class="muted" style="margin-top: 8px;">
+            Nhập mã bảo vệ để truy cập khu vực quản trị.
+        </p>
+    </div>
+
+    <form action="/admin/login" method="POST">
+        <label class="metric-label" for="accessCode">
+            ACCESS CODE
+        </label>
+
+        <input
+            type="password"
+            id="accessCode"
+            name="accessCode"
+            placeholder="Nhập mã truy cập..."
+            required
+        >
+
+        <button type="submit" class="button" style="width: 100%;">
+            XÁC NHẬN TRUY CẬP
+        </button>
+    </form>
+
+    <p class="muted" style="margin-top: 18px; text-align: center;">
+        Khu vực giới hạn quyền truy cập.
+    </p>
+</div>
+
+<%- include("partials/footer") %>

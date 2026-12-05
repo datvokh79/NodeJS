@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || "PULSE Monitor" %></title>
+    <link rel="stylesheet" href="/css/pulse.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">P</div>
+                <div>
+                    <h2>PULSE</h2>
+                    <span>SERVER MONITOR</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">HỆ THỐNG</div>
+
+            <nav class="navigation">
+                <a href="/" class="<%= activePage === 'home' ? 'active' : '' %>">
+                    <span>01</span> Tổng quan
+                </a>
+
+                <a href="/news" class="<%= activePage === 'news' ? 'active' : '' %>">
+                    <span>02</span> Tin tức
+                </a>
+
+                <a href="/stats" class="<%= activePage === 'stats' ? 'active' : '' %>">
+                    <span>03</span> Nhật ký & Thống kê
+                </a>
+
+                <a href="/admin" class="<%= activePage === 'admin' ? 'active' : '' %>">
+                    <span>04</span> Quản trị
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>LOCAL SERVER</strong>
+                    <small>Hệ thống đang hoạt động</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">PULSE / MONITORING</span>
+                    <h1><%= pageHeading || "Bảng điều khiển" %></h1>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+            </header>
+
+            <section class="page-content">
