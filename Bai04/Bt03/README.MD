@@ -167,6 +167,10 @@ Các hình ảnh dưới đây được sử dụng để minh chứng quá trì
 
 ![Hình 1 - Terminal](screenshots/01-terminal.png)
 
+![Hình 1 - Terminal](screenshots/01-khoi-tao-server.png)
+
+![Hình 1 - Terminal](screenshots/01.png)
+
 **Hình 2. Giao diện trang tổng quan PULSE**
 
 ![Hình 2 - Trang chủ](screenshots/02-home.png)
@@ -175,7 +179,9 @@ Các hình ảnh dưới đây được sử dụng để minh chứng quá trì
 
 ![Hình 3 - Trang tin tức](screenshots/03-news.png)
 
-**Hình 4. Giao diện đăng nhập quản trị**
+**Hình 4. Giao diện đăng nhập quản trị: PULSE2026**
+
+![Hình 4 - Đăng nhập quản trị](screenshots/04-PULSE2026.png)
 
 ![Hình 4 - Đăng nhập quản trị](screenshots/04-admin.png)
 
@@ -190,6 +196,8 @@ Các hình ảnh dưới đây được sử dụng để minh chứng quá trì
 **Hình 7. Trang thống kê và biểu đồ hoạt động**
 
 ![Hình 7 - Thống kê](screenshots/07-stats.png)
+
+![Hình 7 - Thống kê](screenshots/07-stats-1.png)
 
 **Hình 8. Nhật ký truy cập trên Terminal**
 
