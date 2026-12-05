@@ -1,0 +1,62 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<section class="detail-page container">
+
+    <a href="/products" class="back-link">← Quay lại danh sách sản phẩm</a>
+
+    <div class="detail-layout">
+
+        <div class="detail-image">
+            <img
+                src="<%= product.image %>"
+                alt="<%= product.name %>"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+
+            <div class="detail-placeholder">
+                TECHVAULT
+            </div>
+        </div>
+
+        <div class="detail-content">
+
+            <span class="eyebrow">
+                <%= product.category %>
+            </span>
+
+            <h1><%= product.name %></h1>
+
+            <div class="detail-brand">
+                Thương hiệu: <strong><%= product.brand %></strong>
+            </div>
+
+            <div class="detail-price">
+                <%= formatPrice(product.price) %>
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <h3>Thông tin sản phẩm</h3>
+
+            <p class="detail-description">
+                <%= product.description %>
+            </p>
+
+            <div class="detail-tags">
+                <% product.tags.forEach(tag => { %>
+                    <span><%= tag %></span>
+                <% }) %>
+            </div>
+
+            <a href="/products" class="btn-primary">
+                Tiếp tục khám phá ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

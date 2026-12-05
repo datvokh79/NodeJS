@@ -1,0 +1,167 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<section class="products-page">
+
+    <div class="container">
+
+        <div class="products-heading">
+            <div>
+                <span class="eyebrow">TECHVAULT / PRODUCT ARCHIVE</span>
+                <h1>Khám phá <span>thiết bị Gaming.</span></h1>
+                <p>
+                    Tuyển chọn thiết bị công nghệ dành cho những game thủ đam mê.
+                </p>
+            </div>
+
+            <div class="product-total">
+                <strong><%= products.length %></strong>
+                <span>Sản phẩm</span>
+            </div>
+        </div>
+
+        <!-- Khu vực tìm kiếm và lọc -->
+        <div class="product-tools">
+
+            <form action="/search" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Nhập tên sản phẩm cần tìm..."
+                    value="<%= searchTerm %>"
+                >
+                <button type="submit">Tìm kiếm ↗</button>
+            </form>
+
+            <form action="/filter" method="GET" class="filter-form">
+                <input
+                    type="number"
+                    name="maxPrice"
+                    min="0"
+                    placeholder="Giá tối đa (VNĐ)"
+                    value="<%= maxPrice %>"
+                >
+                <button type="submit">Lọc giá</button>
+            </form>
+
+        </div>
+
+        <!-- Danh mục -->
+        <div class="category-filter">
+            <a href="/products"
+               class="<%= selectedCategory === '' ? 'active' : '' %>">
+                Tất cả
+            </a>
+
+            <a href="/products?category=Gaming%20Consoles"
+               class="<%= selectedCategory === 'Gaming Consoles' ? 'active' : '' %>">
+                Máy chơi game
+            </a>
+
+            <a href="/products?category=Controllers%20%26%20Accessories"
+               class="<%= selectedCategory === 'Controllers & Accessories' ? 'active' : '' %>">
+                Phụ kiện
+            </a>
+
+            <a href="/products?category=Gaming%20Setup"
+               class="<%= selectedCategory === 'Gaming Setup' ? 'active' : '' %>">
+                Gaming Setup
+            </a>
+
+            <a href="/products?category=GTA%20VI%20Collection"
+               class="<%= selectedCategory === 'GTA VI Collection' ? 'active' : '' %>">
+                GTA VI Collection
+            </a>
+        </div>
+
+        <!-- Kết quả -->
+        <div class="products-result">
+            <span>HIỂN THỊ SẢN PHẨM</span>
+            <span><%= products.length %> KẾT QUẢ</span>
+        </div>
+
+        <% if (message) { %>
+
+            <div class="empty-result">
+                <div class="empty-icon">⌕</div>
+                <h3>Không tìm thấy sản phẩm</h3>
+                <p><%= message %></p>
+                <a href="/products" class="btn-primary">
+                    Xem tất cả sản phẩm
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <div class="products-grid">
+
+                <% products.forEach(product => { %>
+
+                    <article class="product-card">
+
+                        <a href="/products/<%= encodeURIComponent(product.id) %>"
+                           class="product-image">
+
+                            <img
+                                src="<%= product.image %>"
+                                alt="<%= product.name %>"
+                                loading="lazy"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+
+                            <div class="image-placeholder">
+                                <span>TECHVAULT</span>
+                                <small>GAMING COLLECTION</small>
+                            </div>
+
+                            <% if (product.featured) { %>
+                                <span class="product-badge">NỔI BẬT</span>
+                            <% } %>
+
+                            <span class="product-view">XEM CHI TIẾT ↗</span>
+
+                        </a>
+
+                        <div class="product-info">
+
+                            <div class="product-meta">
+                                <span><%= product.category %></span>
+                                <span><%= product.brand %></span>
+                            </div>
+
+                            <h3>
+                                <a href="/products/<%= encodeURIComponent(product.id) %>">
+                                    <%= product.name %>
+                                </a>
+                            </h3>
+
+                            <p class="product-description">
+                                <%= product.description %>
+                            </p>
+
+                            <div class="product-bottom">
+                                <strong>
+                                    <%= new Intl.NumberFormat("vi-VN").format(product.price) %> ₫
+                                </strong>
+
+                                <a href="/products/<%= encodeURIComponent(product.id) %>"
+                                   aria-label="Xem <%= product.name %>">
+                                    ↗
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

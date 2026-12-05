@@ -1,0 +1,20 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<section class="error-page container">
+
+    <span class="eyebrow">TECHVAULT / SYSTEM NOTICE</span>
+
+    <h1>Oops<span>.</span></h1>
+
+    <h2><%= title %></h2>
+
+    <p><%= message %></p>
+
+    <a href="/products" class="btn-primary">
+        Quay lại danh sách sản phẩm ↗
+    </a>
+
+</section>
+
+<%- include("partials/footer") %>
