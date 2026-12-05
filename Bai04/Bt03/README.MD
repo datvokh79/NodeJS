@@ -309,7 +309,7 @@ Mở địa chỉ website do Render cung cấp và kiểm tra:
 
 - **Nền tảng:** Render
 - **Repository GitHub:** https://github.com/datvokh79/NodeJS
-- **Đường dẫn ứng dụng:** [Cập nhật URL Render sau khi triển khai thành công]
+- **Đường dẫn ứng dụng:** [https://nodejs-2ml5.onrender.com/]
 
 ## 2.6. Kết quả triển khai
 
