@@ -79,12 +79,6 @@ Sau khi máy chủ khởi động thành công, truy cập địa chỉ:
 http://localhost:3000
 ```
 
-**Ảnh minh chứng:**
-
-Đặt ảnh chụp quá trình cài đặt và khởi chạy máy chủ tại đây.
-
-![Cài đặt thư viện và khởi chạy máy chủ](screenshots/01-khoi-chay-server.png)
-
 ### 2.3. Kiểm tra các chức năng
 
 **a. Hiển thị danh sách sản phẩm**
@@ -96,8 +90,6 @@ http://localhost:3000/products
 ```
 
 Kết quả: Website hiển thị danh sách sản phẩm được khai báo trong mảng dữ liệu. Mỗi sản phẩm có thông tin mã, tên, giá và danh mục.
-
-![Danh sách sản phẩm](screenshots/02-danh-sach-san-pham.png)
 
 **b. Xem chi tiết sản phẩm**
 
@@ -115,8 +107,6 @@ http://localhost:3000/products/1
 
 Kết quả: Hiển thị thông tin chi tiết của sản phẩm tương ứng với mã được truyền trên URL.
 
-![Chi tiết sản phẩm](screenshots/03-chi-tiet-san-pham.png)
-
 **c. Tìm kiếm sản phẩm theo tên**
 
 Truy cập:
@@ -126,8 +116,6 @@ http://localhost:3000/search?name=PlayStation
 ```
 
 Kết quả: Hệ thống tiếp nhận từ khóa tìm kiếm, kiểm tra tên sản phẩm và trả về những sản phẩm phù hợp.
-
-![Tìm kiếm sản phẩm](screenshots/04-tim-kiem-san-pham.png)
 
 **d. Lọc sản phẩm theo giá**
 
@@ -139,15 +127,12 @@ http://localhost:3000/filter?maxPrice=5000000
 
 Kết quả: Hệ thống kiểm tra giá của từng sản phẩm và chỉ hiển thị những sản phẩm có giá nhỏ hơn hoặc bằng mức giá được cung cấp.
 
-![Lọc sản phẩm theo giá](screenshots/05-loc-san-pham.png)
 
 **e. Kiểm tra trường hợp không tìm thấy dữ liệu**
 
 Thử tìm kiếm một tên sản phẩm không tồn tại hoặc truy cập mã sản phẩm không hợp lệ.
 
 Kết quả: Website xử lý trường hợp không có dữ liệu phù hợp và hiển thị thông báo tương ứng, tránh để ứng dụng gặp lỗi khi người dùng tra cứu.
-
-![Thông báo không tìm thấy dữ liệu](screenshots/06-khong-tim-thay-san-pham.png)
 
 ### 2.4. Kết quả thực hiện trên localhost
 
@@ -159,9 +144,6 @@ Sau khi hoàn thành, website đáp ứng các chức năng theo yêu cầu bài
 - Lọc sản phẩm theo mức giá.
 - Xử lý trường hợp không tìm thấy sản phẩm.
 
-**Ảnh minh chứng giao diện hoàn thiện:**
-
-![Giao diện website hoàn thiện](screenshots/07-giao-dien-hoan-thien.png)
 
 ---
 
@@ -209,17 +191,9 @@ npm start
 
 ### 3.4. Thông tin website sau khi triển khai
 
-- **Nền tảng Free Host:** [Điền tên nền tảng đã sử dụng]
-- **Đường dẫn website:** [Dán URL ứng dụng đã triển khai thành công]
-- **Repository GitHub:** [Dán đường dẫn repository Bt02]
-
-**Ảnh minh chứng triển khai thành công:**
-
-![Website triển khai trên Free Host](screenshots/08-free-host.png)
-
-**Ảnh minh chứng website hoạt động trực tuyến:**
-
-![Giao diện website trực tuyến](screenshots/09-website-online.png)
+- **Nền tảng Free Host:** https://dashboard.render.com/
+- **Đường dẫn website:** https://nodejs-1-yhul.onrender.com/
+- **Repository GitHub:** https://github.com/datvokh79/NodeJS
 
 ---
 
