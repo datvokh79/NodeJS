@@ -232,9 +232,9 @@ Sau khi triển khai thành công, cập nhật đường dẫn ứng dụng t�
 
 ```text
 Link ứng dụng: https://grade-note.onrender.com/
-(screenshots/08.png)
-(screenshots/09.png)
-(screenshots/10.png)
+
 ```
 
-Sau mỗi lần cập nhật mã nguồn trên GitHub, dịch vụ hosting có thể được triển khai lại từ phiên bản mới của repository. Chỉ điền URL sau khi đã mở thử đường dẫn và xác nhận ứng dụng hoạt động.
+!(screenshots/08.png)
+!(screenshots/09.png)
+!(screenshots/10.png)
