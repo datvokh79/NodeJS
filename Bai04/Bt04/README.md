@@ -199,23 +199,23 @@ Các ảnh minh chứng được lưu trong thư mục `Screenshots`.
 
 ### Khởi tạo và chạy ứng dụng
 
-![Tạo package.json](Screenshots/01-package-json.png)
+![Tạo package.json](screenshots/01-package-json.png)
 
-![Tạo ứng dụng Express và cài Handlebars](Screenshots/02-tao-Express-va-Handlebars.png)
+![Tạo ứng dụng Express và cài Handlebars](screenshots/02-tao-Express-va-Handlebars.png)
 
-![Ứng dụng chạy trên localhost](Screenshots/03-localhost.png)
+![Ứng dụng chạy trên localhost](screenshots/03-localhost.png)
 
 ### Nhập điểm và xem kết quả
 
-![Biểu mẫu nhập điểm](Screenshots/04-nhap-diem.png)
+![Biểu mẫu nhập điểm](screenshots/04-nhap-diem.png)
 
-![Kết quả tính điểm và xếp loại](Screenshots/05-ket-qua.png)
+![Kết quả tính điểm và xếp loại](screenshots/05-ket-qua.png)
 
 ### Kiểm tra xử lý lỗi
 
-![Thông báo khi dữ liệu không hợp lệ](Screenshots/06-loi.png)
+![Thông báo khi dữ liệu không hợp lệ](screenshots/06-loi.png)
 
-![Thông báo khi truy cập đường dẫn không tồn tại](Screenshots/07-loi-duong-dan.png)
+![Thông báo khi truy cập đường dẫn không tồn tại](screenshots/07-loi-duong-dan.png)
 
 ## 10. Triển khai trên hosting miễn phí
 
