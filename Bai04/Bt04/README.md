@@ -197,8 +197,6 @@ Cũng có thể thử nhập điểm nhỏ hơn 0, lớn hơn 10 hoặc để tr
 
 ## 9. Ảnh minh chứng chạy trên máy cá nhân
 
-Các ảnh minh chứng được lưu trong thư mục `Screenshots`.
-
 ### Khởi tạo và chạy ứng dụng
 
 ![Tạo package.json](screenshots/01-package-json.png)
@@ -230,7 +228,7 @@ Build Command: npm install
 Start Command: npm start
 ```
 
-Sau khi triển khai thành công, cập nhật đường dẫn ứng dụng tại đây:
+Sau khi triển khai thành công, cập nhật đường dẫn ứng dụng:
 
 ```text
 Link ứng dụng: https://grade-note.onrender.com/
