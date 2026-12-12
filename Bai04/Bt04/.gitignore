@@ -1,0 +1,14 @@
+# Thư viện cài bằng npm
+node_modules/
+
+# Biến môi trường và thông tin riêng tư
+.env
+.env.*
+
+# Nhật ký lỗi
+*.log
+npm-debug.log*
+
+# Tệp hệ điều hành
+.DS_Store
+Thumbs.db

@@ -1,0 +1,177 @@
+<main class="page">
+    <header class="page-heading">
+        <p class="eyebrow">GRADE NOTE · SỔ ĐIỂM CÁ NHÂN</p>
+        <h1>Mỗi điểm số kể một phần câu chuyện học tập.</h1>
+        <p class="intro">
+            Ghi lại kết quả các cột điểm và xem điểm trung bình theo trọng số.
+        </p>
+    </header>
+
+    {{#if error}}
+        <div class="notice notice-error" role="alert">
+            {{error}}
+        </div>
+    {{/if}}
+
+    <form action="/tinh-diem" method="POST" class="grade-form">
+        <label class="field">
+            <span>Họ và tên</span>
+            <input
+                type="text"
+                name="hoTen"
+                maxlength="80"
+                value="{{form.hoTen}}"
+                placeholder="Ví dụ: Võ Tiến Đạt"
+                required
+            >
+        </label>
+
+        <fieldset class="score-section">
+            <legend>Điểm thường xuyên <span>20%</span></legend>
+            <p class="field-hint">Thêm các điểm thường xuyên; ứng dụng sẽ lấy điểm trung bình.</p>
+
+            <div id="diem-thuong-xuyen">
+                {{#each form.diemThuongXuyen}}
+                    <div class="score-row">
+                        <label class="field">
+                            <span>Điểm thường xuyên</span>
+                            <input
+                                type="number"
+                                name="diemThuongXuyen"
+                                min="0"
+                                max="10"
+                                step="0.1"
+                                value="{{this}}"
+                                placeholder="0–10"
+                                required
+                            >
+                        </label>
+                        <button class="remove-score" type="button" aria-label="Xóa điểm này">×</button>
+                    </div>
+                {{/each}}
+            </div>
+
+            <button class="add-score" id="them-diem" type="button">
+                + Thêm điểm thường xuyên
+            </button>
+        </fieldset>
+
+        <div class="score-grid">
+            <label class="field">
+                <span>Điểm giữa kỳ <b>30%</b></span>
+                <input
+                    type="number"
+                    name="diemGiuaKy"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    value="{{form.diemGiuaKy}}"
+                    placeholder="0–10"
+                    required
+                >
+            </label>
+
+            <label class="field">
+                <span>Điểm cuối kỳ <b>50%</b></span>
+                <input
+                    type="number"
+                    name="diemCuoiKy"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    value="{{form.diemCuoiKy}}"
+                    placeholder="0–10"
+                    required
+                >
+            </label>
+        </div>
+
+        <button class="submit-button" type="submit">Tính kết quả</button>
+    </form>
+
+    {{#if ketQua}}
+        <section class="result-card" aria-live="polite">
+            <div class="result-top">
+                <div>
+                    <p class="eyebrow">PHIẾU KẾT QUẢ</p>
+                    <h2>{{ketQua.hoTen}}</h2>
+                </div>
+                <span class="grade-badge">{{ketQua.xepLoai}}</span>
+            </div>
+
+            <div class="result-score">
+                <span>Điểm trung bình</span>
+                <strong>{{ketQua.diemTrungBinh}}</strong>
+                <small>trên thang điểm 10</small>
+            </div>
+
+            <div class="breakdown">
+                <div>
+                    <span>Thường xuyên · 20%</span>
+                    <strong>{{ketQua.diemTXTrungBinh}}</strong>
+                </div>
+                <div>
+                    <span>Giữa kỳ · 30%</span>
+                    <strong>{{ketQua.diemGK}}</strong>
+                </div>
+                <div>
+                    <span>Cuối kỳ · 50%</span>
+                    <strong>{{ketQua.diemCK}}</strong>
+                </div>
+            </div>
+
+            <p class="formula">
+                Điểm TX trung bình × 0,2 + Điểm GK × 0,3 + Điểm CK × 0,5
+            </p>
+        </section>
+    {{/if}}
+
+    <footer class="page-footer">
+        GRADE NOTE <span>·</span> YOUR ACADEMIC RECORD
+    </footer>
+</main>
+
+<script>
+    const danhSachDiem = document.getElementById("diem-thuong-xuyen");
+    const nutThemDiem = document.getElementById("them-diem");
+
+    function capNhatNutXoa() {
+        const cacNutXoa = danhSachDiem.querySelectorAll(".remove-score");
+        cacNutXoa.forEach(nut => {
+            nut.disabled = cacNutXoa.length <= 1;
+        });
+    }
+
+    nutThemDiem.addEventListener("click", () => {
+        const dongDiem = document.createElement("div");
+        dongDiem.className = "score-row";
+        dongDiem.innerHTML = `
+            <label class="field">
+                <span>Điểm thường xuyên</span>
+                <input
+                    type="number"
+                    name="diemThuongXuyen"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    placeholder="0–10"
+                    required
+                >
+            </label>
+            <button class="remove-score" type="button" aria-label="Xóa điểm này">×</button>
+        `;
+
+        danhSachDiem.appendChild(dongDiem);
+        capNhatNutXoa();
+        dongDiem.querySelector("input").focus();
+    });
+
+    danhSachDiem.addEventListener("click", event => {
+        if (event.target.classList.contains("remove-score")) {
+            event.target.closest(".score-row").remove();
+            capNhatNutXoa();
+        }
+    });
+
+    capNhatNutXoa();
+</script>
