@@ -236,6 +236,8 @@ Sau khi triển khai thành công, cập nhật đường dẫn ứng dụng t�
 Link ứng dụng: https://grade-note.onrender.com/
 ```
 
-![Ảnh 08](Screenshots/08.png)
-![Ảnh 09](Screenshots/09.png)
-![Ảnh 10](Screenshots/10.png)
+![Ảnh 08](screenshots/08.png)
+![Ảnh 09](screenshots/09.png)
+![Ảnh 10](screenshots/10.png)
+![Ảnh 11](screenshots/11.png)
+![Ảnh 12](screenshots/12.png)
