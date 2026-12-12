@@ -2,6 +2,8 @@
 
 GRADE NOTE là ứng dụng web tính điểm trung bình học tập, được xây dựng bằng Node.js, Express và Handlebars. Người dùng nhập họ tên, nhiều điểm thường xuyên, điểm giữa kỳ và điểm cuối kỳ. Ứng dụng kiểm tra dữ liệu, tính điểm theo trọng số và hiển thị kết quả cùng xếp loại.
 
+LINK freehost: https://grade-note.onrender.com/
+
 ## 1. Yêu cầu chức năng
 
 Ứng dụng thực hiện các yêu cầu chính của bài tập:
@@ -232,9 +234,8 @@ Sau khi triển khai thành công, cập nhật đường dẫn ứng dụng t�
 
 ```text
 Link ứng dụng: https://grade-note.onrender.com/
-
 ```
 
-!(screenshots/08.png)
-!(screenshots/09.png)
-!(screenshots/10.png)
+![Ảnh 08](Screenshots/08.png)
+![Ảnh 09](Screenshots/09.png)
+![Ảnh 10](Screenshots/10.png)
