@@ -38,7 +38,8 @@ Hai lệnh trên giúp kiểm tra Node.js và npm đã được cài đặt và 
 
 **Ảnh minh họa:**
 
-`[CHÈN ẢNH 01: Kết quả kiểm tra phiên bản Node.js và npm]`
+### Ảnh 01 – Kiểm tra Node.js và npm
+![Kiểm tra Node.js và npm](screenshots/01-node-npm.png)
 
 ## 1.2. Khởi tạo dự án
 
@@ -71,7 +72,8 @@ Nodemon tự động khởi động lại máy chủ khi mã nguồn được th
 
 **Ảnh minh họa:**
 
-`[CHÈN ẢNH 02: Terminal sau khi khởi tạo dự án và cài đặt thư viện]`
+### Ảnh 02 – Cài đặt thư viện
+![Cài đặt thư viện](screenshots/02-install-packages.png)
 
 ## 1.3. Tổ chức cấu trúc mã nguồn
 
@@ -150,7 +152,8 @@ Khi người dùng truy cập một chức năng, yêu cầu được xử lý t
 
 Việc phân chia này giúp mã nguồn dễ quản lý, dễ kiểm tra và thuận tiện khi cần bổ sung chức năng.
 
-`[CHÈN ẢNH 03: Cấu trúc thư mục dự án trong Visual Studio Code]`
+### Ảnh 03 – Cấu trúc thư mục dự án
+![Cấu trúc thư mục BOOKVERSE](screenshots/03-project-structure.png)
 
 ## 1.4. Xây dựng các chức năng chính
 
@@ -267,9 +270,11 @@ http://localhost:3000/sach
 
 **Ảnh minh họa:**
 
-`[CHÈN ẢNH 04: Terminal thông báo máy chủ BOOKVERSE đang chạy]`
+### Ảnh 04 – Khởi chạy máy chủ
+![Máy chủ đang hoạt động](screenshots/04-server-running.png)
 
-`[CHÈN ẢNH 05: Trang chủ BOOKVERSE trên localhost]`
+### Ảnh 05 – Giao diện trang chủ
+![Giao diện BOOKVERSE](screenshots/05-localhost-home.png)
 
 ## 1.6. Dữ liệu và kết quả thực hiện
 
@@ -301,19 +306,26 @@ Các chức năng được xây dựng và kiểm tra gồm:
 
 **Ảnh minh họa kết quả:**
 
-`[CHÈN ẢNH 06: Danh sách sách sau khi thêm dữ liệu]`
+### Ảnh 06 – Danh sách sách
+![Danh sách sách](screenshots/06-book-list.png)
 
-`[CHÈN ẢNH 07: Trang thông tin chi tiết sách]`
+### Ảnh 07 – Chi tiết sách
+![Chi tiết sách](screenshots/07-book-detail.png)
 
-`[CHÈN ẢNH 08: Biểu mẫu thêm sách]`
+### Ảnh 08 – Thêm sách
+![Thêm sách mới](screenshots/08-add-book.png)
 
-`[CHÈN ẢNH 09: Biểu mẫu chỉnh sửa sách]`
+### Ảnh 09 – Chỉnh sửa sách
+![Chỉnh sửa sách](screenshots/09-edit-book.png)
 
-`[CHÈN ẢNH 10: Kết quả tìm kiếm sách]`
+### Ảnh 10 – Tìm kiếm sách
+![Tìm kiếm sách](screenshots/10-search.png)
 
-`[CHÈN ẢNH 11: Nhật ký hoạt động trên Terminal]`
+### Ảnh 11 – Nhật ký hoạt động
+![Nhật ký hoạt động](screenshots/11-logging.png)
 
-`[CHÈN ẢNH 12: Kết quả kiểm tra lỗi 404 hoặc 500]`
+### Ảnh 12 – Xử lý lỗi
+![Xử lý lỗi](screenshots/12-error-handling.png)
 
 ---
 
@@ -382,7 +394,8 @@ Lưu ý: Nếu Repository đã được khởi tạo Git hoặc đã có remote,
 
 **Ảnh minh họa:**
 
-`[CHÈN ẢNH 13: Mã nguồn BOOKVERSE được lưu trên GitHub]`
+### Ảnh 13 – Mã nguồn trên GitHub
+![Repository BOOKVERSE trên GitHub](screenshots/13-github.png)
 
 ## 2.4. Tạo Web Service trên Render
 
@@ -412,19 +425,21 @@ Render sẽ tự động tải mã nguồn từ GitHub, cài đặt các thư vi
 
 **Ảnh minh họa:**
 
-`[CHÈN ẢNH 14: Kết nối Repository GitHub với Render]`
+### Ảnh 14 – Cấu hình Render
+![Cấu hình Web Service](screenshots/14-render-config.png)
 
-`[CHÈN ẢNH 15: Cấu hình Web Service trên Render]`
+### Ảnh 15 – Triển khai thành công
+![Deploy BOOKVERSE trên Render](screenshots/15-render-deploy.png)
 
-`[CHÈN ẢNH 16: Quá trình Build và Deploy]`
-
+### Ảnh 16 – Ứng dụng trực tuyến
+![BOOKVERSE trên hosting](screenshots/16-online-app.png)
 ## 2.5. Kiểm tra ứng dụng sau khi triển khai
 
 Sau khi Render thông báo triển khai thành công, hệ thống sẽ cung cấp một đường dẫn truy cập ứng dụng.
 
 Đường dẫn ứng dụng BOOKVERSE:
 
-**[DÁN ĐƯỜNG LINK RENDER SAU KHI TRIỂN KHAI THÀNH CÔNG]**
+**https://bookverse-3hyx.onrender.com/sach**
 
 Truy cập đường dẫn trên trình duyệt để kiểm tra:
 
@@ -433,12 +448,6 @@ Truy cập đường dẫn trên trình duyệt để kiểm tra:
 - Có thể xem chi tiết sách hay không.
 - Các chức năng thêm, sửa, xóa và tìm kiếm có hoạt động hay không.
 - Các tài nguyên CSS, JavaScript và hình ảnh có tải đầy đủ hay không.
-
-**Ảnh minh họa:**
-
-`[CHÈN ẢNH 17: Render thông báo Deploy thành công]`
-
-`[CHÈN ẢNH 18: Giao diện BOOKVERSE hoạt động trên đường link trực tuyến]`
 
 ## 2.6. Kết luận
 
@@ -455,4 +464,4 @@ Bên cạnh việc chạy thử trên máy tính cá nhân thông qua localhost,
 - Lưu trữ dữ liệu: JSON.
 - Mã nguồn: https://github.com/datvokh79/NodeJS
 - Đường dẫn localhost: http://localhost:3000
-- Đường dẫn trực tuyến: [BỔ SUNG SAU KHI DEPLOY THÀNH CÔNG].
+- Đường dẫn trực tuyến: https://bookverse-3hyx.onrender.com/sach.
