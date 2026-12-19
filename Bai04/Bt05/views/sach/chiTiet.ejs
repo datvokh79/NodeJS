@@ -1,0 +1,93 @@
+<%- include('../partials/dauTrang') %>
+
+<section class="tieu-de-trang-phu">
+    <div>
+        <span class="dong-chu-phu">BOOKVERSE / KHO SÁCH / CHI TIẾT</span>
+        <h1>Thông tin cuốn sách</h1>
+        <p>Khám phá thông tin chi tiết trong kho lưu trữ.</p>
+    </div>
+
+    <a href="/sach" class="nut-quay-lai">← Quay lại thư viện</a>
+</section>
+
+<section class="khung-chi-tiet">
+
+    <div class="bia-chi-tiet">
+        <span class="ma-sach-chi-tiet"><%= sach.maSach %></span>
+
+        <div class="noi-dung-bia-chi-tiet">
+            <span>BOOKVERSE COLLECTION</span>
+            <h2><%= sach.tenSach %></h2>
+            <p><%= sach.tacGia %></p>
+        </div>
+
+        <div class="chan-bia-chi-tiet">
+            <span>ARCHIVE / <%= sach.namXuatBan %></span>
+        </div>
+    </div>
+
+    <div class="noi-dung-chi-tiet">
+
+        <span class="nhan-thong-tin">THÔNG TIN LƯU TRỮ</span>
+
+        <h2><%= sach.tenSach %></h2>
+
+        <p class="tac-gia-chi-tiet">
+            Tác giả: <%= sach.tacGia %>
+        </p>
+
+        <div class="luoi-thong-tin-chi-tiet">
+
+            <div>
+                <span>MÃ SÁCH</span>
+                <strong><%= sach.maSach %></strong>
+            </div>
+
+            <div>
+                <span>THỂ LOẠI</span>
+                <strong><%= sach.theLoai %></strong>
+            </div>
+
+            <div>
+                <span>NĂM XUẤT BẢN</span>
+                <strong><%= sach.namXuatBan %></strong>
+            </div>
+
+            <div>
+                <span>SỐ LƯỢNG</span>
+                <strong><%= sach.soLuong %> quyển</strong>
+            </div>
+
+        </div>
+
+        <div class="mo-ta-chi-tiet">
+            <span>MÔ TẢ</span>
+
+            <p>
+                <%= sach.moTa || 'Chưa có mô tả cho cuốn sách này.' %>
+            </p>
+        </div>
+
+        <div class="hanh-dong-chi-tiet">
+
+            <a href="/sach/<%= sach.maSach %>/sua" class="nut-chinh-sua">
+                ✎ Chỉnh sửa thông tin
+            </a>
+
+            <form
+                action="/sach/<%= sach.maSach %>/xoa"
+                method="POST"
+                onsubmit="return confirm('Bạn có chắc chắn muốn xóa cuốn sách này không?')"
+            >
+                <button type="submit" class="nut-xoa-sach">
+                    Xóa sách
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include('../partials/chanTrang') %>

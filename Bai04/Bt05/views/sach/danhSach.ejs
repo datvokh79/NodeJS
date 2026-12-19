@@ -1,0 +1,273 @@
+<%- include('../partials/dauTrang') %>
+
+<section class="dau-trang">
+
+    <div>
+        <div class="dong-chu-phu">
+            KHÔNG GIAN TRI THỨC / TRANG CHỦ
+        </div>
+
+        <h1>Chào mừng đến với BOOKVERSE</h1>
+
+        <p>
+            Khám phá thế giới tri thức qua từng trang sách.
+        </p>
+    </div>
+
+    <a href="/sach/them" class="nut-them">
+        ＋ Thêm sách mới
+    </a>
+
+</section>
+
+
+<!-- =====================================
+     KHU VỰC THỐNG KÊ
+===================================== -->
+
+<section class="khu-vuc-thong-ke">
+
+    <div class="the-thong-ke">
+
+        <span>TỔNG ĐẦU SÁCH</span>
+
+        <strong>
+            <%= danhSachSach.length %>
+        </strong>
+
+        <small>Đang lưu trữ</small>
+
+    </div>
+
+    <div class="the-thong-ke">
+
+        <span>TỔNG SỐ BẢN</span>
+
+        <strong>
+            <%= danhSachSach.reduce((tong, sach) => tong + Number(sach.soLuong || 0), 0) %>
+        </strong>
+
+        <small>Tổng số lượng sách</small>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     KHU VỰC KHO SÁCH
+===================================== -->
+
+<section class="khu-vuc-sach">
+
+    <div class="tieu-de-khu-vuc">
+
+        <div>
+            <span class="dong-chu-phu">BỘ SƯU TẬP</span>
+            <h2>Kho sách của bạn</h2>
+        </div>
+
+    </div>
+
+
+    <!-- THANH TÌM KIẾM -->
+
+    <form action="/sach/tim-kiem" method="GET" class="thanh-tim-kiem">
+
+        <input
+            type="text"
+            name="tuKhoa"
+            placeholder="Tìm tên sách, tác giả hoặc mã sách..."
+            value="<%= typeof tuKhoa !== 'undefined' ? tuKhoa : '' %>"
+        >
+
+        <button type="submit">
+            Tìm kiếm
+        </button>
+
+    </form>
+
+
+    <!-- =====================================
+         KHÔNG GIAN TRƯNG BÀY 3D
+    ===================================== -->
+
+    <% if (danhSachSach.length > 0) { %>
+
+        <% const sachTrungBay = danhSachSach; %>
+
+        <section class="khong-gian-trung-bay">
+
+            <!-- NHÃN KHU VỰC -->
+
+            <div class="nhan-khu-vuc">
+
+                <span>
+                    ✦ KHÔNG GIAN TRƯNG BÀY
+                </span>
+
+                <span>
+                    THƯ VIỆN SỐ / 001
+                </span>
+
+            </div>
+
+
+            <!-- SÂN KHẤU SÁCH 3D -->
+
+            <div class="san-khau-3d">
+
+                <button
+                    type="button"
+                    class="nut-chuyen nut-truoc"
+                    id="sachTruoc"
+                    aria-label="Quyển sách trước"
+                >
+                    ‹
+                </button>
+
+
+                <div class="vong-sach" id="vongSach">
+
+                    <% sachTrungBay.forEach((sach, index) => { %>
+
+                        <div
+                            class="sach-3d"
+                            data-index="<%= index %>"
+                            data-ma="<%= sach.maSach %>"
+                            data-the-loai="<%= sach.theLoai %>"
+                            data-nam="<%= sach.namXuatBan %>"
+                            data-so-luong="<%= sach.soLuong %>"
+                        >
+
+                            <div class="bia-sach-3d">
+
+                                <div class="ma-sach-3d">
+                                    <%= sach.maSach %>
+                                </div>
+
+                                <div class="duong-ke-3d"></div>
+
+                                <h3>
+                                    <%= sach.tenSach %>
+                                </h3>
+
+                                <p>
+                                    <%= sach.tacGia %>
+                                </p>
+
+                                <div class="trang-tri-bia">
+                                    ✦
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="nut-chuyen nut-sau"
+                    id="sachSau"
+                    aria-label="Quyển sách tiếp theo"
+                >
+                    ›
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 THÔNG TIN SÁCH ĐANG CHỌN
+            ===================================== -->
+
+            <div class="thong-tin-sach-dang-chon" id="thongTinSach">
+
+                <div>
+
+                    <span class="nhan-thong-tin">
+                        QUYỂN SÁCH ĐANG ĐƯỢC CHỌN
+                    </span>
+
+                    <h2 id="tenSachDangChon">
+                        <%= sachTrungBay[0].tenSach %>
+                    </h2>
+
+                    <p id="tacGiaDangChon">
+                        <%= sachTrungBay[0].tacGia %>
+                    </p>
+
+                </div>
+
+
+                <div class="chi-tiet-sach-3d">
+
+                    <span id="theLoaiDangChon">
+                        <%= sachTrungBay[0].theLoai %>
+                    </span>
+
+                    <span id="namDangChon">
+                        <%= sachTrungBay[0].namXuatBan %>
+                    </span>
+
+                    <span id="soLuongDangChon">
+                        Còn <%= sachTrungBay[0].soLuong %> quyển
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/sach/<%= sachTrungBay[0].maSach %>"
+                    id="nutXemChiTiet"
+                    class="nut-xem-chi-tiet"
+                >
+                    Khám phá quyển sách
+                </a>
+
+            </div>
+
+
+            <!-- =====================================
+                 VỊ TRÍ VÀ THANH TIẾN TRÌNH
+            ===================================== -->
+
+            <div class="thanh-tien-trinh">
+
+                <span id="viTriSach">
+                    01 / <%= String(sachTrungBay.length).padStart(2, '0') %>
+                </span>
+
+                <div class="thanh-tien-trinh-nen">
+                    <div id="tienTrinh"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    <% } else { %>
+
+        <div class="khong-co-sach">
+
+            <h3>Thư viện chưa có sách</h3>
+
+            <p>
+                Hãy thêm những cuốn sách đầu tiên vào không gian tri thức.
+            </p>
+
+            <a href="/sach/them" class="nut-them">
+                ＋ Thêm sách mới
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<%- include('../partials/chanTrang') %>

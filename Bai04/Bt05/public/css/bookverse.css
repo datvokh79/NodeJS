@@ -1,0 +1,1708 @@
+
+:root {
+    /* Màu nền */
+    --nen-chinh: #06131f;
+    --nen-phu: #091d2b;
+    --nen-the: rgba(10, 35, 52, 0.78);
+    --nen-input: rgba(2, 17, 29, 0.85);
+
+    /* Màu neon */
+    --cyan: #00eaff;
+    --cyan-sang: #8cf5ff;
+    --cyan-mo: rgba(0, 234, 255, 0.12);
+
+    /* Màu chữ */
+    --chu-chinh: #eafaff;
+    --chu-phu: #91b3c1;
+    --chu-mo: #638493;
+
+    /* Đường viền */
+    --vien-kinh: rgba(0, 225, 255, 0.18);
+    --vien-sang: rgba(0, 225, 255, 0.42);
+
+    /* Hiệu ứng */
+    --do-sang: 0 0 25px rgba(0, 234, 255, 0.2);
+    --bong-the: 0 15px 40px rgba(0, 0, 0, 0.25);
+    --kinh-mo: blur(18px);
+
+    /* Bo góc */
+    --bo-goc-nho: 8px;
+    --bo-goc-vua: 14px;
+    --bo-goc-lon: 20px;
+
+    /* Font */
+    --font-chinh: 'Be Vietnam Pro', sans-serif;
+
+    /* Chuyển động */
+    --chuyen-dong: 0.3s ease;
+}
+
+
+/* =====================================================
+   02. RESET VÀ THIẾT LẬP CHUNG
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    color: var(--chu-chinh);
+    font-family: var(--font-chinh);
+    line-height: 1.6;
+
+    background:
+        radial-gradient(
+            circle at 75% 15%,
+            rgba(0, 151, 190, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 85%,
+            rgba(0, 234, 255, 0.06),
+            transparent 30%
+        ),
+        var(--nen-chinh);
+
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    color: #00151d;
+    background: var(--cyan);
+}
+
+
+/* =====================================================
+   03. NỀN KHÔNG GIAN SỐ
+===================================================== */
+
+.nen-sao {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 70% 20%,
+            rgba(0, 234, 255, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle,
+            rgba(91, 224, 255, 0.2) 1px,
+            transparent 1px
+        );
+
+    background-size: auto, 38px 38px;
+    opacity: 0.45;
+}
+
+
+/* =====================================================
+   04. BỐ CỤC CHÍNH
+===================================================== */
+
+.bo-cuc {
+    display: flex;
+    min-height: 100vh;
+    gap: 18px;
+    padding: 18px;
+}
+
+.noi-dung {
+    width: calc(100% - 263px);
+    min-width: 0;
+
+    margin-left: 263px;
+    padding: 25px 28px;
+
+    min-height: calc(100vh - 36px);
+
+    background: rgba(7, 27, 41, 0.68);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-lon);
+
+    backdrop-filter: var(--kinh-mo);
+    -webkit-backdrop-filter: var(--kinh-mo);
+}
+
+
+/* =====================================================
+   05. THANH ĐIỀU HƯỚNG BÊN
+===================================================== */
+
+.thanh-ben {
+    position: fixed;
+    top: 18px;
+    bottom: 18px;
+    left: 18px;
+
+    z-index: 20;
+
+    width: 245px;
+    padding: 24px 17px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(8, 30, 44, 0.88);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-lon);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow: 0 0 35px rgba(0, 200, 237, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 38px;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--cyan);
+    font-size: 24px;
+
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+}
+
+.logo strong {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.logo small {
+    display: block;
+    margin-top: 4px;
+
+    color: var(--cyan);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.nhan-menu {
+    margin: 0 8px 14px;
+
+    color: var(--chu-phu);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.thanh-ben nav {
+    display: grid;
+    gap: 8px;
+}
+
+.thanh-ben nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px;
+
+    color: #9db9c5;
+    font-size: 12px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    transition: var(--chuyen-dong);
+}
+
+.thanh-ben nav a:hover,
+.thanh-ben nav a.chon {
+    color: white;
+
+    background: var(--cyan-mo);
+    border-color: var(--vien-sang);
+
+    box-shadow: inset 0 0 15px rgba(0, 234, 255, 0.04);
+}
+
+.cuoi-ben {
+    margin-top: auto;
+
+    color: #8ee8c5;
+    font-size: 10px;
+}
+
+.cuoi-ben i {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 6px;
+
+    background: #54ffb1;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #54ffb1;
+}
+
+.cuoi-ben small {
+    display: block;
+    margin-top: 16px;
+    color: var(--chu-mo);
+}
+
+
+/* =====================================================
+   06. THANH THÔNG TIN ĐẦU TRANG
+===================================================== */
+
+.dau-noi-dung {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 28px;
+    padding-bottom: 17px;
+
+    color: var(--chu-phu);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.dau-noi-dung span,
+.nhan-cyan {
+    color: var(--cyan);
+}
+
+.dau-noi-dung b {
+    color: #8ee8c5;
+    font-size: 8px;
+}
+
+
+/* =====================================================
+   07. TRANG CHỦ - KHU VỰC CHÀO MỪNG
+===================================================== */
+
+.dau-trang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin: 10px 0 30px;
+}
+
+.dong-chu-phu {
+    color: var(--cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.dau-trang h1 {
+    margin: 10px 0;
+
+    color: var(--chu-chinh);
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.3;
+}
+
+.dau-trang p {
+    color: var(--chu-phu);
+    font-size: 12px;
+}
+
+.nut-them {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    color: #00151d;
+    font-size: 11px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        120deg,
+        var(--cyan),
+        #80f5ff
+    );
+
+    border-radius: var(--bo-goc-nho);
+
+    box-shadow: 0 0 18px rgba(0, 234, 255, 0.12);
+
+    transition: var(--chuyen-dong);
+}
+
+.nut-them:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.35);
+}
+
+
+/* =====================================================
+   08. THẺ THỐNG KÊ
+===================================================== */
+
+.khu-vuc-thong-ke {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.the-thong-ke {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(12, 47, 67, 0.85),
+            rgba(5, 24, 38, 0.85)
+        );
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-vua);
+
+    transition: var(--chuyen-dong);
+}
+
+.the-thong-ke::after {
+    content: "";
+
+    position: absolute;
+    right: -35px;
+    bottom: -55px;
+
+    width: 130px;
+    height: 130px;
+
+    border: 1px solid rgba(0, 234, 255, 0.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 15px rgba(0, 234, 255, 0.025),
+        0 0 0 30px rgba(0, 234, 255, 0.02);
+
+    pointer-events: none;
+}
+
+.the-thong-ke:hover {
+    transform: translateY(-3px);
+    border-color: var(--vien-sang);
+    box-shadow: var(--do-sang);
+}
+
+.the-thong-ke > span {
+    color: var(--chu-phu);
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+.the-thong-ke strong {
+    color: var(--cyan);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.the-thong-ke small {
+    color: var(--chu-mo);
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   09. KHU VỰC KHO SÁCH
+===================================================== */
+
+.khu-vuc-sach {
+    padding: 20px;
+
+    background: rgba(7, 30, 45, 0.55);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-lon);
+}
+
+.tieu-de-khu-vuc {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.tieu-de-khu-vuc h2 {
+    margin-top: 7px;
+
+    color: var(--chu-chinh);
+    font-size: 22px;
+}
+
+
+/* =====================================================
+   10. THANH TÌM KIẾM
+===================================================== */
+
+.thanh-tim-kiem {
+    display: flex;
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.thanh-tim-kiem input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    color: var(--chu-chinh);
+    font-size: 12px;
+
+    background: var(--nen-input);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-nho);
+
+    outline: none;
+
+    transition: var(--chuyen-dong);
+}
+
+.thanh-tim-kiem input::placeholder {
+    color: var(--chu-mo);
+}
+
+.thanh-tim-kiem input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.08);
+}
+
+.thanh-tim-kiem button {
+    padding: 0 20px;
+
+    color: #00151d;
+    font-size: 11px;
+    font-weight: 700;
+
+    background: var(--cyan);
+
+    border: 0;
+    border-radius: var(--bo-goc-nho);
+
+    transition: var(--chuyen-dong);
+}
+
+.thanh-tim-kiem button:hover {
+    background: var(--cyan-sang);
+    box-shadow: var(--do-sang);
+}
+
+
+/* =====================================================
+   11. KHÔNG GIAN TRƯNG BÀY 3D
+===================================================== */
+
+.khong-gian-trung-bay {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    align-items: center;
+    gap: 25px;
+
+    min-height: 480px;
+    margin-top: 20px;
+    padding: 28px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 35% 45%,
+            rgba(0, 234, 255, 0.13),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(13, 34, 55, 0.94),
+            rgba(4, 16, 29, 0.97)
+        );
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-lon);
+
+    box-shadow:
+        0 0 35px rgba(0, 200, 255, 0.05),
+        inset 0 0 35px rgba(0, 200, 255, 0.025);
+}
+
+.khong-gian-trung-bay::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 330px;
+    height: 330px;
+
+    top: 45%;
+    left: 30%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(0, 204, 255, 0.12);
+    filter: blur(95px);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   12. SÂN KHẤU 3D
+===================================================== */
+
+.san-khau-3d {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 390px;
+
+    perspective: 1200px;
+    perspective-origin: 50% 45%;
+}
+
+.san-khau-3d::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 75%;
+    height: 65px;
+
+    left: 50%;
+    bottom: 12px;
+
+    transform: translateX(-50%);
+
+    background: rgba(0, 234, 255, 0.08);
+    filter: blur(35px);
+
+    border-radius: 50%;
+}
+
+.vong-sach {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+}
+
+
+/* =====================================================
+   13. THIẾT KẾ BÌA SÁCH 3D
+===================================================== */
+
+.sach-3d {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 175px;
+    height: 255px;
+
+    transform-style: preserve-3d;
+    transform-origin: center center;
+
+    transition:
+        transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease;
+
+    cursor: pointer;
+    will-change: transform, opacity;
+}
+
+.bia-sach-3d {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px 16px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 70% 25%,
+            rgba(0, 234, 255, 0.2),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #173d57,
+            #071725 65%,
+            #020b15
+        );
+
+    border: 1px solid rgba(0, 225, 255, 0.55);
+    border-radius: 5px 12px 12px 5px;
+
+    box-shadow:
+        8px 8px 20px rgba(0, 0, 0, 0.5),
+        inset 4px 0 5px rgba(255, 255, 255, 0.08),
+        inset -3px 0 5px rgba(0, 0, 0, 0.4);
+}
+
+.bia-sach-3d::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: var(--cyan);
+
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.bia-sach-3d::after {
+    content: "";
+
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    right: -80px;
+    bottom: -80px;
+
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 15px rgba(0, 234, 255, 0.035),
+        0 0 0 30px rgba(0, 234, 255, 0.025);
+
+    pointer-events: none;
+}
+
+.ma-sach-3d {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.bia-sach-3d h3 {
+    position: relative;
+    z-index: 1;
+
+    color: #f0fbff;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.bia-sach-3d p {
+    color: #9ebdca;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.duong-ke-3d {
+    width: 45px;
+    height: 2px;
+
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+.bia-sach-3d small {
+    color: #6f9eaf;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   14. NÚT ĐIỀU KHIỂN 3D
+===================================================== */
+
+.nut-chuyen {
+    position: absolute;
+    top: 50%;
+    z-index: 20;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--cyan);
+    font-size: 18px;
+
+    background: rgba(0, 20, 35, 0.82);
+
+    border: 1px solid var(--vien-sang);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    transition: var(--chuyen-dong);
+}
+
+.nut-chuyen:hover {
+    color: #04121e;
+    background: var(--cyan);
+
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.5);
+}
+
+.nut-truoc {
+    left: 0;
+}
+
+.nut-sau {
+    right: 0;
+}
+
+
+/* =====================================================
+   15. THÔNG TIN SÁCH ĐANG CHỌN
+===================================================== */
+
+.thong-tin-sach-dang-chon {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+    padding: 15px 5px;
+}
+
+.nhan-thong-tin {
+    display: inline-block;
+
+    margin-bottom: 18px;
+    padding: 7px 12px;
+
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    background: rgba(0, 234, 255, 0.08);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: 5px;
+}
+
+.thong-tin-sach-dang-chon h2 {
+    margin-bottom: 10px;
+
+    color: var(--chu-chinh);
+    font-size: 27px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.thong-tin-sach-dang-chon > p {
+    margin-bottom: 25px;
+
+    color: var(--chu-phu);
+    font-size: 14px;
+}
+
+.chi-tiet-sach-3d {
+    display: grid;
+    gap: 14px;
+
+    margin-bottom: 25px;
+}
+
+.chi-tiet-sach-3d div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chi-tiet-sach-3d span {
+    color: #7094a5;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.chi-tiet-sach-3d strong {
+    color: #dffaff;
+    font-size: 12px;
+    text-align: right;
+}
+
+.nut-xem-chi-tiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    color: #00151e;
+    font-size: 12px;
+    font-weight: 700;
+
+    background: var(--cyan);
+    border-radius: 6px;
+
+    transition: var(--chuyen-dong);
+}
+
+.nut-xem-chi-tiet:hover {
+    background: var(--cyan-sang);
+
+    box-shadow: 0 0 22px rgba(0, 234, 255, 0.4);
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   16. THANH TIẾN TRÌNH
+===================================================== */
+
+.thanh-tien-trinh {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.thanh-tien-trinh > span {
+    color: var(--chu-phu);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.thanh-tien-trinh-nen {
+    flex: 1;
+
+    height: 3px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+#tienTrinh {
+    width: 0;
+    height: 100%;
+
+    background: var(--cyan);
+
+    box-shadow: 0 0 10px var(--cyan);
+
+    transition: width 0.4s ease;
+}
+
+
+/* =====================================================
+   17. TRẠNG THÁI KHÔNG CÓ SÁCH
+===================================================== */
+
+.khong-co-sach {
+    padding: 60px 20px;
+
+    text-align: center;
+
+    color: var(--chu-phu);
+
+    background: rgba(0, 225, 255, 0.04);
+
+    border: 1px dashed var(--vien-kinh);
+    border-radius: var(--bo-goc-vua);
+}
+
+.khong-co-sach h3 {
+    margin-bottom: 10px;
+    color: var(--chu-chinh);
+}
+
+.khong-co-sach p {
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   18. TRANG PHỤ
+===================================================== */
+
+.tieu-de-trang-phu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.tieu-de-trang-phu h1 {
+    margin: 10px 0;
+
+    color: var(--chu-chinh);
+    font-size: 28px;
+}
+
+.tieu-de-trang-phu p {
+    color: var(--chu-phu);
+    font-size: 13px;
+}
+
+.nut-quay-lai {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 16px;
+
+    color: #9edce8;
+    font-size: 12px;
+
+    background: rgba(0, 225, 255, 0.06);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: 7px;
+
+    transition: var(--chuyen-dong);
+}
+
+.nut-quay-lai:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+
+/* =====================================================
+   19. TRANG CHI TIẾT SÁCH
+===================================================== */
+
+.khung-chi-tiet {
+    display: grid;
+    grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+    gap: 35px;
+
+    padding: 30px;
+
+    background: var(--nen-the);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-lon);
+}
+
+.bia-chi-tiet {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 400px;
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(0, 234, 255, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #17435b,
+            #071522 70%
+        );
+
+    border: 1px solid var(--vien-sang);
+    border-radius: 8px 15px 15px 8px;
+
+    box-shadow: var(--bong-the);
+}
+
+.ma-sach-chi-tiet {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.noi-dung-bia-chi-tiet span,
+.chan-bia-chi-tiet {
+    color: #78a8b9;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.noi-dung-bia-chi-tiet h2 {
+    margin: 20px 0;
+
+    color: #effcff;
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+.noi-dung-bia-chi-tiet p {
+    color: #a4c5d0;
+    font-size: 13px;
+}
+
+.noi-dung-chi-tiet {
+    min-width: 0;
+    padding: 10px 0;
+}
+
+.noi-dung-chi-tiet > h2 {
+    margin: 15px 0 8px;
+
+    color: var(--chu-chinh);
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+.tac-gia-chi-tiet {
+    margin-bottom: 30px;
+    color: var(--chu-phu);
+}
+
+.luoi-thong-tin-chi-tiet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.luoi-thong-tin-chi-tiet div {
+    min-width: 0;
+    padding: 17px;
+
+    background: rgba(0, 225, 255, 0.045);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: 9px;
+}
+
+.luoi-thong-tin-chi-tiet span,
+.mo-ta-chi-tiet > span {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #7197a7;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.luoi-thong-tin-chi-tiet strong {
+    color: #dffaff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mo-ta-chi-tiet {
+    margin-top: 25px;
+}
+
+.mo-ta-chi-tiet p {
+    color: #a8c3ce;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.hanh-dong-chi-tiet {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.nut-chinh-sua,
+.nut-xoa-sach {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 17px;
+
+    border: 0;
+    border-radius: 7px;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: var(--chuyen-dong);
+}
+
+.nut-chinh-sua {
+    color: #00151e;
+    background: var(--cyan);
+}
+
+.nut-xoa-sach {
+    color: #ff9b9b;
+
+    background: rgba(255, 65, 65, 0.1);
+
+    border: 1px solid rgba(255, 65, 65, 0.25);
+}
+
+.nut-chinh-sua:hover,
+.nut-xoa-sach:hover {
+    transform: translateY(-2px);
+}
+
+.hanh-dong-chi-tiet form {
+    margin: 0;
+}
+
+
+/* =====================================================
+   20. FORM THÊM VÀ CHỈNH SỬA
+===================================================== */
+
+.khung-form-sach {
+    width: 100%;
+    max-width: 950px;
+
+    padding: 30px;
+
+    background: var(--nen-the);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: var(--bo-goc-lon);
+}
+
+.dau-form-sach {
+    margin-bottom: 28px;
+}
+
+.dau-form-sach h2 {
+    margin: 12px 0;
+
+    color: var(--chu-chinh);
+    font-size: 22px;
+}
+
+.dau-form-sach p {
+    color: var(--chu-phu);
+    font-size: 13px;
+}
+
+.dau-form-sach strong {
+    color: var(--cyan);
+}
+
+.form-sach {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.luoi-form-sach {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.truong-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.truong-form label {
+    color: #b9d5df;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.truong-form input,
+.truong-form select,
+.truong-form textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 14px;
+
+    color: var(--chu-chinh);
+    font-family: inherit;
+    font-size: 13px;
+
+    background: var(--nen-input);
+
+    border: 1px solid var(--vien-kinh);
+    border-radius: 7px;
+
+    outline: none;
+
+    transition: var(--chuyen-dong);
+}
+
+.truong-form input:focus,
+.truong-form select:focus,
+.truong-form textarea:focus {
+    border-color: var(--cyan);
+
+    box-shadow: 0 0 12px rgba(0, 225, 255, 0.1);
+}
+
+.truong-form input::placeholder,
+.truong-form textarea::placeholder {
+    color: #587786;
+}
+
+.truong-form select option {
+    color: var(--chu-chinh);
+    background: #071725;
+}
+
+.truong-form input[readonly] {
+    color: #6f9eaf;
+    background: rgba(0, 225, 255, 0.04);
+    cursor: not-allowed;
+}
+
+.truong-mo-ta textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.hanh-dong-form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nut-huy-form,
+.nut-luu-form {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: var(--chuyen-dong);
+}
+
+.nut-huy-form {
+    color: #a6c2cd;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nut-luu-form {
+    color: #00151e;
+
+    background: var(--cyan);
+
+    border: 0;
+}
+
+.nut-huy-form:hover,
+.nut-luu-form:hover {
+    transform: translateY(-2px);
+}
+
+.nut-luu-form:hover {
+    box-shadow: var(--do-sang);
+}
+
+
+/* =====================================================
+   21. THÔNG BÁO VÀ TRẠNG THÁI
+===================================================== */
+
+.hop-loi {
+    margin: 15px 0;
+    padding: 14px;
+
+    color: #ffdada;
+    font-size: 11px;
+
+    background: rgba(120, 35, 48, 0.35);
+
+    border: 1px solid rgba(255, 100, 120, 0.4);
+    border-radius: 9px;
+}
+
+.hop-loi ul {
+    padding: 8px 0 0 20px;
+    line-height: 1.8;
+}
+
+.trang-loi {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.trang-loi > b {
+    display: block;
+
+    color: var(--cyan);
+    font-size: 85px;
+}
+
+.trang-loi p {
+    margin: 15px 0 24px;
+    color: var(--chu-phu);
+}
+
+.rong {
+    padding: 35px;
+    color: var(--chu-phu);
+    text-align: center;
+}
+
+
+/* =====================================================
+   22. CHÂN TRANG
+===================================================== */
+
+.chan-trang {
+    margin-top: 30px;
+    padding-top: 15px;
+
+    color: var(--chu-mo);
+    font-size: 9px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+
+/* =====================================================
+   23. HIỆU ỨNG TƯƠNG TÁC
+===================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--cyan-sang);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .sach-3d:hover {
+        filter: brightness(1.15);
+    }
+}
+
+
+/* =====================================================
+   24. RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .khong-gian-trung-bay {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .san-khau-3d {
+        height: 350px;
+    }
+
+    .thong-tin-sach-dang-chon {
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .khung-chi-tiet {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 25px;
+    }
+}
+
+
+/* =====================================================
+   25. RESPONSIVE - MÀN HÌNH NHỎ
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .bo-cuc {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .thanh-ben {
+        top: 8px;
+        bottom: 8px;
+        left: 8px;
+
+        width: 62px;
+        padding: 12px 6px;
+    }
+
+    .logo {
+        justify-content: center;
+        padding-bottom: 25px;
+    }
+
+    .logo > span:last-child,
+    .nhan-menu,
+    .cuoi-ben {
+        display: none;
+    }
+
+    .thanh-ben nav a {
+        justify-content: center;
+        padding: 12px 4px;
+        font-size: 0;
+    }
+
+    .noi-dung {
+        width: calc(100% - 72px);
+        margin-left: 72px;
+
+        padding: 17px 13px;
+    }
+
+    .dau-trang {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .khu-vuc-thong-ke {
+        gap: 10px;
+    }
+
+    .the-thong-ke {
+        padding: 15px;
+    }
+
+    .the-thong-ke strong {
+        font-size: 25px;
+    }
+
+    .khung-chi-tiet {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .bia-chi-tiet {
+        width: min(100%, 300px);
+        min-height: 340px;
+        margin: 0 auto;
+    }
+
+    .khung-form-sach {
+        padding: 20px;
+    }
+
+    .tieu-de-trang-phu {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .thanh-tim-kiem {
+        flex-wrap: wrap;
+    }
+
+    .thanh-tim-kiem button {
+        min-height: 42px;
+    }
+}
+
+
+/* =====================================================
+   26. RESPONSIVE - ĐIỆN THOẠI
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .noi-dung {
+        padding: 14px 10px;
+    }
+
+    .dau-trang h1 {
+        font-size: 23px;
+    }
+
+    .khu-vuc-sach {
+        padding: 13px;
+    }
+
+    .khu-vuc-thong-ke {
+        grid-template-columns: 1fr;
+    }
+
+    .the-thong-ke strong {
+        font-size: 27px;
+    }
+
+    .khong-gian-trung-bay {
+        padding: 14px 8px 22px;
+    }
+
+    .san-khau-3d {
+        height: 290px;
+        perspective: 850px;
+    }
+
+    .sach-3d {
+        width: 125px;
+        height: 190px;
+    }
+
+    .bia-sach-3d {
+        padding: 14px 11px;
+    }
+
+    .bia-sach-3d h3 {
+        font-size: 14px;
+    }
+
+    .bia-sach-3d p {
+        font-size: 9px;
+    }
+
+    .thong-tin-sach-dang-chon h2 {
+        font-size: 21px;
+    }
+
+    .nut-chuyen {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .luoi-form-sach {
+        grid-template-columns: 1fr;
+    }
+
+    .luoi-thong-tin-chi-tiet {
+        grid-template-columns: 1fr;
+    }
+
+    .hanh-dong-form {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .nut-huy-form,
+    .nut-luu-form {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+   27. HỖ TRỢ NGƯỜI DÙNG GIẢM CHUYỂN ĐỘNG
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

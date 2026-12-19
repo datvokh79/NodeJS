@@ -1,0 +1,147 @@
+<%- include('../partials/dauTrang') %>
+
+<section class="tieu-de-trang-phu">
+    <div>
+        <span class="dong-chu-phu">BOOKVERSE / QUẢN LÝ / CHỈNH SỬA</span>
+        <h1>Cập nhật thông tin sách</h1>
+        <p>Điều chỉnh thông tin cuốn sách trong kho lưu trữ.</p>
+    </div>
+
+    <a href="/sach" class="nut-quay-lai">← Quay lại thư viện</a>
+</section>
+
+<section class="khung-form-sach">
+
+    <div class="dau-form-sach">
+        <span class="nhan-thong-tin">EDIT COLLECTION</span>
+        <h2>Chỉnh sửa thông tin</h2>
+        <p>Đang cập nhật mã sách: <strong><%= sach.maSach %></strong></p>
+    </div>
+
+    <form
+        action="/sach/<%= sach.maSach %>/sua"
+        method="POST"
+        class="form-sach"
+    >
+
+        <div class="luoi-form-sach">
+
+            <div class="truong-form">
+                <label for="maSach">Mã sách</label>
+                <input
+                    type="text"
+                    id="maSach"
+                    name="maSach"
+                    value="<%= sach.maSach %>"
+                    readonly
+                >
+            </div>
+
+            <div class="truong-form">
+                <label for="tenSach">Tên sách</label>
+                <input
+                    type="text"
+                    id="tenSach"
+                    name="tenSach"
+                    value="<%= sach.tenSach %>"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="truong-form">
+                <label for="tacGia">Tác giả</label>
+                <input
+                    type="text"
+                    id="tacGia"
+                    name="tacGia"
+                    value="<%= sach.tacGia %>"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="truong-form">
+                <label for="theLoai">Thể loại</label>
+                <select id="theLoai" name="theLoai" required>
+                    <% 
+                        const cacTheLoai = [
+                            'Văn học',
+                            'Tiểu thuyết',
+                            'Kỹ năng sống',
+                            'Khoa học',
+                            'Lịch sử',
+                            'Công nghệ',
+                            'Khác'
+                        ];
+                    %>
+
+                    <% cacTheLoai.forEach(theLoai => { %>
+                        <option
+                            value="<%= theLoai %>"
+                            <%= sach.theLoai === theLoai ? 'selected' : '' %>
+                        >
+                            <%= theLoai %>
+                        </option>
+                    <% }) %>
+
+                    <% if (!cacTheLoai.includes(sach.theLoai)) { %>
+                        <option value="<%= sach.theLoai %>" selected>
+                            <%= sach.theLoai %>
+                        </option>
+                    <% } %>
+                </select>
+            </div>
+
+            <div class="truong-form">
+                <label for="namXuatBan">Năm xuất bản</label>
+                <input
+                    type="number"
+                    id="namXuatBan"
+                    name="namXuatBan"
+                    value="<%= sach.namXuatBan %>"
+                    min="1"
+                    max="<%= new Date().getFullYear() %>"
+                    required
+                >
+            </div>
+
+            <div class="truong-form">
+                <label for="soLuong">Số lượng</label>
+                <input
+                    type="number"
+                    id="soLuong"
+                    name="soLuong"
+                    value="<%= sach.soLuong %>"
+                    min="0"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="truong-form truong-mo-ta">
+            <label for="moTa">Mô tả sách</label>
+            <textarea
+                id="moTa"
+                name="moTa"
+                rows="5"
+                placeholder="Giới thiệu ngắn về nội dung cuốn sách..."
+            ><%= sach.moTa || '' %></textarea>
+        </div>
+
+        <div class="hanh-dong-form">
+            <a href="/sach/<%= sach.maSach %>" class="nut-huy-form">
+                Hủy bỏ
+            </a>
+
+            <button type="submit" class="nut-luu-form">
+                Lưu thay đổi
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<%- include('../partials/chanTrang') %>

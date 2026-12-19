@@ -1,0 +1,122 @@
+[
+  {
+    "maSach": "BV001",
+    "tenSach": "Dế Mèn Phiêu Lưu Ký",
+    "tacGia": "Tô Hoài",
+    "theLoai": "Văn học",
+    "namXuatBan": 1941,
+    "soLuong": 12,
+    "anhBia": "/images/bv001.jpg",
+    "moTa": "Hành trình phiêu lưu đầy thú vị của chú Dế Mèn qua thế giới loài vật."
+  },
+  {
+    "maSach": "BV002",
+    "tenSach": "Mắt Biếc",
+    "tacGia": "Nguyễn Nhật Ánh",
+    "theLoai": "Tiểu thuyết",
+    "namXuatBan": 1990,
+    "soLuong": 8,
+    "anhBia": "/images/bv002.jpg",
+    "moTa": "Câu chuyện tình yêu trong trẻo nhưng nhiều day dứt về tuổi trẻ và ký ức."
+  },
+  {
+    "maSach": "BV003",
+    "tenSach": "Cho Tôi Xin Một Vé Đi Tuổi Thơ",
+    "tacGia": "Nguyễn Nhật Ánh",
+    "theLoai": "Văn học",
+    "namXuatBan": 2008,
+    "soLuong": 10,
+    "anhBia": "/images/bv003.jpg",
+    "moTa": "Những ký ức tuổi thơ được kể lại qua góc nhìn hóm hỉnh và sâu sắc."
+  },
+  {
+    "maSach": "BV004",
+    "tenSach": "Nhà Giả Kim",
+    "tacGia": "Paulo Coelho",
+    "theLoai": "Tiểu thuyết",
+    "namXuatBan": 1988,
+    "soLuong": 15,
+    "anhBia": "/images/bv004.jpg",
+    "moTa": "Hành trình theo đuổi ước mơ và khám phá ý nghĩa cuộc sống."
+  },
+  {
+    "maSach": "BV005",
+    "tenSach": "Đắc Nhân Tâm",
+    "tacGia": "Dale Carnegie",
+    "theLoai": "Kỹ năng sống",
+    "namXuatBan": 1936,
+    "soLuong": 9,
+    "anhBia": "/images/bv005.jpg",
+    "moTa": "Những nguyên tắc giao tiếp và ứng xử trong cuộc sống."
+  },
+  {
+    "maSach": "BV006",
+    "tenSach": "Tuổi Trẻ Đáng Giá Bao Nhiêu",
+    "tacGia": "Rosie Nguyễn",
+    "theLoai": "Kỹ năng sống",
+    "namXuatBan": 2016,
+    "soLuong": 7,
+    "anhBia": "/images/bv006.jpg",
+    "moTa": "Những chia sẻ về học tập, trải nghiệm và phát triển bản thân."
+  },
+  {
+    "maSach": "BV007",
+    "tenSach": "Số Đỏ",
+    "tacGia": "Vũ Trọng Phụng",
+    "theLoai": "Văn học",
+    "namXuatBan": 1936,
+    "soLuong": 6,
+    "anhBia": "/images/bv007.jpg",
+    "moTa": "Tác phẩm trào phúng phản ánh xã hội Việt Nam đầu thế kỷ XX."
+  },
+  {
+    "maSach": "BV008",
+    "tenSach": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh",
+    "tacGia": "Nguyễn Nhật Ánh",
+    "theLoai": "Văn học",
+    "namXuatBan": 2010,
+    "soLuong": 11,
+    "anhBia": "/images/bv008.jpg",
+    "moTa": "Câu chuyện về tuổi thơ, tình cảm gia đình và những rung động đầu đời."
+  },
+  {
+    "maSach": "BV009",
+    "tenSach": "Lược Sử Thời Gian",
+    "tacGia": "Stephen Hawking",
+    "theLoai": "Khoa học",
+    "namXuatBan": 1988,
+    "soLuong": 5,
+    "anhBia": "/images/bv009.jpg",
+    "moTa": "Khám phá những câu hỏi lớn về vũ trụ, thời gian và nguồn gốc thế giới."
+  },
+  {
+    "maSach": "BV010",
+    "tenSach": "Cà Phê Cùng Tony",
+    "tacGia": "Tony Buổi Sáng",
+    "theLoai": "Kỹ năng sống",
+    "namXuatBan": 2015,
+    "soLuong": 13,
+    "anhBia": "/images/bv010.jpg",
+    "moTa": "Những câu chuyện và bài học về thái độ sống, học tập và làm việc."
+  },
+  {
+    "maSach": "BV011",
+    "tenSach": "Người Đua Diều",
+    "tacGia": "Khaled Hosseini",
+    "theLoai": "Tiểu thuyết",
+    "namXuatBan": 2003,
+    "soLuong": 15,
+    "anhBia": "/images/mac-dinh.jpg",
+    "moTa": "Đã cập nhật thông tin sách để kiểm thử chức năng chỉnh sửa."
+  },
+  {
+    "maSach": "BV012",
+    "tenSach": "1",
+    "tacGia": "1",
+    "theLoai": "Văn học",
+    "namXuatBan": 2009,
+    "soLuong": 1,
+    "anhBia": "/images/mac-dinh.jpg",
+    "moTa": ""
+  }
+]
