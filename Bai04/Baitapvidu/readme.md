@@ -166,6 +166,7 @@ my-express-app/
 │   └── calculator.pug
 └── app.js
 ```
+![Cấu trúc dự án](images/09-cau-truc.png)
 
 Chức năng của từng thành phần:
 
