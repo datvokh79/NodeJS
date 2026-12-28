@@ -40,7 +40,7 @@ const startServer = async () => {
     try {
         await connectDatabase();
 
-        app.listen(PORT, () => {
+        app.listen(PORT, '0.0.0.0', () => {
             console.log('================================');
             console.log('       FRAME - DAILY MOMENTS');
             console.log('================================');
