@@ -281,7 +281,7 @@ Lệnh `npm run dev` sử dụng chế độ theo dõi thay đổi của Node.js
 
 **Kết quả:** MongoDB kết nối thành công và server bắt đầu chạy tại cổng 3000.
 
-![01 - Server running](../images/01-server-running.png)
+![01 - Server running](./images/01-server-running.png)
 
 ### 3.3. Kiểm tra API lấy danh sách công việc
 
