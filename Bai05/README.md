@@ -295,15 +295,15 @@ GET http://localhost:3000/api/tasks
 
 Ban đầu khi chưa có dữ liệu, API trả về danh sách rỗng.
 
-![02 - GET danh sách ban đầu](../images/02-api-get-list.png)
+![02 - GET danh sách ban đầu](./images/02-api-get-list.png)
 
 Sau đó, sử dụng phương thức POST để thêm công việc mới.
 
-![03 - POST thêm công việc](../images/03-api-post.png)
+![03 - POST thêm công việc](./images/03-api-post.png)
 
 Tiếp tục gọi lại API GET để kiểm tra danh sách sau khi đã thêm dữ liệu.
 
-![04 - GET danh sách công việc](../images/04-api-get-all.png)
+![04 - GET danh sách công việc](./images/04-api-get-all.png)
 
 **Kết quả:** API trả về danh sách công việc dưới dạng JSON, đồng thời hiển thị tổng số công việc hiện có thông qua trường `total`.
 
@@ -317,7 +317,7 @@ GET http://localhost:3000/api/tasks/:id
 
 Trong đó `:id` được thay bằng ID thực tế của công việc đã tạo.
 
-![05 - GET chi tiết công việc](../images/05-api-get-detail.png)
+![05 - GET chi tiết công việc](./images/05-api-get-detail.png)
 
 **Kết quả:** API trả về thông tin của công việc tương ứng với ID được gửi lên. Nếu không tìm thấy công việc, hệ thống trả về `404 Not Found`.
 
@@ -345,7 +345,7 @@ Ví dụ:
 
 Trong đó, ID trên URL xác định công việc cần cập nhật. Các trường trong Body là thông tin mới của công việc.
 
-![06 - PUT cập nhật công việc](../images/06-api-put.png)
+![06 - PUT cập nhật công việc](./images/06-api-put.png)
 
 **Kết quả:** API trả về thông tin công việc sau khi cập nhật thành công với mã trạng thái `200 OK`.
 
@@ -361,7 +361,7 @@ GET http://localhost:3000/api/tasks?status=completed
 
 Điều kiện `status=completed` giúp chỉ lấy những công việc đã hoàn thành.
 
-![07 - Lọc theo trạng thái](../images/07-api-filter-status.png)
+![07 - Lọc theo trạng thái](./images/07-api-filter-status.png)
 
 **Lọc theo mức độ ưu tiên:**
 
@@ -371,7 +371,7 @@ GET http://localhost:3000/api/tasks?priority=high
 
 Điều kiện `priority=high` giúp chỉ lấy những công việc có mức độ ưu tiên cao.
 
-![08 - Lọc theo mức độ ưu tiên](../images/08-api-filter-priority.png)
+![08 - Lọc theo mức độ ưu tiên](./images/08-api-filter-priority.png)
 
 **Kết quả:** Danh sách trả về chỉ bao gồm những công việc phù hợp với điều kiện lọc được gửi lên.
 
@@ -385,7 +385,7 @@ DELETE http://localhost:3000/api/tasks/:id
 
 Thay `:id` bằng ID công việc cần xóa.
 
-![09 - DELETE công việc](../images/09-api-delete.png)
+![09 - DELETE công việc](./images/09-api-delete.png)
 
 **Kết quả:** API thông báo xóa công việc thành công và trả về thông tin công việc vừa được xóa.
 
@@ -398,7 +398,7 @@ Thay `:id` bằng ID công việc cần xóa.
 - Nhập trạng thái không hợp lệ.
 - Nhập thời hạn không đúng định dạng.
 
-![10 - Kiểm tra dữ liệu không hợp lệ](../images/10-api-validation.png)
+![10 - Kiểm tra dữ liệu không hợp lệ](./images/10-api-validation.png)
 
 **Kết quả:** API trả về `400 Bad Request` và thông báo dữ liệu không hợp lệ. Nhờ đó, những dữ liệu không đáp ứng điều kiện sẽ không được lưu vào cơ sở dữ liệu.
 
@@ -410,7 +410,7 @@ Gửi yêu cầu đến một đường dẫn API không được khai báo:
 GET http://localhost:3000/api/khong-ton-tai
 ```
 
-![11 - Kiểm tra lỗi 404](../images/11-api-error-404.png)
+![11 - Kiểm tra lỗi 404](./images/11-api-error-404.png)
 
 **Kết quả:** Server trả về `404 Not Found` cùng thông báo không tìm thấy API yêu cầu.
 
@@ -446,7 +446,7 @@ Tên database sử dụng trong project là:
 frame_archive
 ```
 
-![12 - MongoDB Atlas](../images/12-mongodb-atlas.png)
+![12 - MongoDB Atlas](./images/12-mongodb-atlas.png)
 
 ### 4.2. Chuẩn bị project để triển khai
 
@@ -501,7 +501,7 @@ Không đưa mật khẩu MongoDB vào mã nguồn hoặc repository GitHub.
 
 Sau khi lưu cấu hình, Render tiến hành Build và Deploy ứng dụng. Trong quá trình này, Render sử dụng các biến môi trường đã cấu hình để kết nối đến MongoDB Atlas.
 
-![13 - Cấu hình Environment Variables trên Render](../images/13-render-environment.png)
+![13 - Cấu hình Environment Variables trên Render](./images/13-render-environment.png)
 
 ### 4.5. Kiểm tra quá trình triển khai
 
@@ -519,7 +519,7 @@ FRAME - DAILY MOMENTS
 Your service is live
 ```
 
-![14 - Render deploy thành công](../images/14-render-deployed.png)
+![14 - Render deploy thành công](./images/14-render-deployed.png)
 
 **Kết quả:** Ứng dụng đã được triển khai thành công và kết nối được với MongoDB Atlas.
 
@@ -535,7 +535,7 @@ Kiểm tra trang chủ bằng trình duyệt:
 https://frame-daily-moments.onrender.com
 ```
 
-![15 - Kiểm tra trang chủ API online](../images/15-api-online.png)
+![15 - Kiểm tra trang chủ API online](./images/15-api-online.png)
 
 Tiếp tục sử dụng Postman để gửi yêu cầu GET:
 
@@ -543,7 +543,7 @@ Tiếp tục sử dụng Postman để gửi yêu cầu GET:
 GET https://frame-daily-moments.onrender.com/api/tasks
 ```
 
-![16 - Kiểm tra API online bằng Postman](../images/16-api-online-postman.png)
+![16 - Kiểm tra API online bằng Postman](./images/16-api-online-postman.png)
 
 **Kết quả:** API trả về dữ liệu JSON với mã trạng thái HTTP `200 OK`. Như vậy, ứng dụng có thể hoạt động trên hosting và truy cập thông qua đường dẫn Internet.
 
